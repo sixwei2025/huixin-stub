@@ -1,4 +1,4 @@
-# AI 订阅票夹（SubTicket）
+# 芯票（HuixinStub）
 
 > 🔴 **出品方：袁六伟 · 台州汇芯**｜一人 AI 公司实战派 · 累计带出实战学员 7,000+ · 服务企业商单客户 100+（覆盖近 20 个行业）· 得到 / 华为分享老师  
 > 📢 微信公众号 / 视频号：**袁六伟** ｜ 开源主页：[github.com/sixwei2025](https://github.com/sixwei2025)  
@@ -7,7 +7,7 @@
 **专为 AI 大模型、AI 编程工具与智能体会员打造的实体票根风桌面订阅管理工具。**  
 把手里越来越多的 Claude Max、ChatGPT Plus/Pro、Cursor、Gemini、Manus、OpenRouter、Midjourney、可灵、即梦，以及美区/土区 Apple ID 和虚拟信用卡，统统装进一本高颜值、纯本地、零焦虑的实体票夹里。
 
-![AI 订阅票夹桌面全景预览](./docs/preview.png)
+![芯票桌面全景预览](./docs/preview.png)
 
 ## 为什么做这个工具？
 
@@ -34,8 +34,8 @@
 ## 快速开始（Web 版）
 
 ```bash
-git clone https://github.com/sixwei2025/ai-sub-ticket.git
-cd ai-sub-ticket
+git clone https://github.com/sixwei2025/huixin-stub.git
+cd huixin-stub
 npm install
 npm run dev
 ```
@@ -48,7 +48,7 @@ npm run dev
 npm run build
 # 配合汇芯网页转桌面（huixin-web-to-desktop）2 秒出 1MB 级原生 WKWebView 桌面应用：
 node ~/.agents/skills/huixin-web-to-desktop/bin/hxweb2app.mjs ./dist \
-  --name "AI订阅票夹" \
+  --name "芯票" \
   --width 1240 --height 860 \
   --install
 ```

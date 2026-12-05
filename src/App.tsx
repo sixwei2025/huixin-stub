@@ -245,7 +245,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ai-sub-ticket-backup-${getYearMonthKey(year, month)}.json`;
+    a.download = `huixinstub-backup-${getYearMonthKey(year, month)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('已导出本地 JSON 备份');
@@ -300,14 +300,14 @@ export default function App() {
       <header className="h-12 px-4 sm:px-6 flex items-center justify-between bg-white/80 backdrop-blur-xl border-b border-black/[0.06] sticky top-0 z-40">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#D96846] to-[#B84624] text-white font-bold text-[13px] flex items-center justify-center shadow-sm">
-            票
+            芯
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-[14.5px] font-bold tracking-tight text-[#1C1B1A]">
-              AI 订阅票夹
+              芯票
             </span>
             <span className="text-[11px] font-medium text-[#8C8580] hidden sm:inline">
-              SubTicket · 专为 AI 大模型与智能体会员打造
+              HuixinStub · AI 会员与智能体订阅票夹
             </span>
           </div>
         </div>

@@ -1,8 +1,8 @@
 {
-  "name": "ai-sub-ticket",
+  "name": "huixin-stub",
   "version": "1.0.0",
   "private": false,
-  "description": "AI 订阅票夹（SubTicket）— 专为 AI 大模型、编程工具与智能体会员打造的实体票根风桌面订阅管理工具",
+  "description": "芯票（HuixinStub）— 专为 AI 大模型、编程工具与智能体会员打造的实体票根风桌面订阅管理工具",
   "author": "袁六伟 · 台州汇芯 (https://github.com/sixwei2025)",
   "license": "MIT",
   "type": "module",
