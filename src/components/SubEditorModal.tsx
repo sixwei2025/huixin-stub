@@ -101,6 +101,7 @@ export const SubEditorModal: React.FC<SubEditorModalProps> = ({
         cycle,
         billingDay: parsedDay,
         billingMonth: cycle === 'monthly' || cycle === 'weekly' ? undefined : parsedMonth,
+        billingYear: cycle === 'one-time' ? (initialSub?.billingYear ?? year) : undefined,
         walletId: walletId || wallets[0]?.id || '',
         autoRenew,
         status: initialSub?.status ?? 'active',
@@ -313,6 +314,7 @@ export const SubEditorModal: React.FC<SubEditorModalProps> = ({
                   <option value="yearly">按年扣款</option>
                   <option value="quarterly">按季扣款</option>
                   <option value="weekly">按周扣款</option>
+                  <option value="one-time">一次性消费（开卡/KYC/买断）</option>
                 </select>
               </div>
             </div>
@@ -332,7 +334,7 @@ export const SubEditorModal: React.FC<SubEditorModalProps> = ({
                 />
               </div>
 
-              {cycle === 'yearly' || cycle === 'quarterly' ? (
+              {cycle === 'yearly' || cycle === 'quarterly' || cycle === 'one-time' ? (
                 <div>
                   <label className="block text-[11.5px] font-medium text-[#78716C] mb-1">
                     扣款月份

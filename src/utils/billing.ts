@@ -43,6 +43,11 @@ export function formatMoney(amount: number, currency: CurrencyCode): string {
 
 export function isSubActiveInMonth(sub: Subscription, year: number, month: number): boolean {
   if (sub.status !== 'active') return false;
+  if (sub.cycle === 'one-time') {
+    const y = sub.billingYear ?? year;
+    const m = sub.billingMonth ?? 1;
+    return y === year && m === month;
+  }
   if (sub.cycle === 'yearly') {
     return (sub.billingMonth ?? 1) === month;
   }
@@ -54,6 +59,7 @@ export function isSubActiveInMonth(sub: Subscription, year: number, month: numbe
 }
 
 export function getMonthlyEquivalentCNY(sub: Subscription, rates: Record<CurrencyCode, number>): number {
+  if (sub.cycle === 'one-time') return 0;
   const cny = toCNY(sub.price, sub.currency, rates);
   if (sub.cycle === 'yearly') return cny / 12;
   if (sub.cycle === 'quarterly') return cny / 3;

@@ -16,28 +16,34 @@ function inlineSingleFilePlugin(): Plugin {
       if (!htmlAsset || htmlAsset.type !== 'asset') return
       let html = String(htmlAsset.source)
 
+      const entryScripts: string[] = []
+
       for (const [fileName, chunk] of Object.entries(bundle)) {
         if (chunk.type === 'asset' && fileName.endsWith('.css')) {
           const cssTagRe = new RegExp(`<link[^>]*href=["']\\.?/?${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>`, 'i')
           if (cssTagRe.test(html)) {
-            html = html.replace(cssTagRe, () => `<style>\n${String(chunk.source)}\n</style>`)
+            const safeCss = String(chunk.source).replace(/<\/style>/gi, '<\\/style>')
+            html = html.replace(cssTagRe, () => `<style>\n${safeCss}\n</style>`)
             delete bundle[fileName]
           }
         } else if (chunk.type === 'chunk' && chunk.isEntry) {
           const jsTagRe = new RegExp(`<script[^>]*src=["']\\.?/?${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*></script>`, 'i')
           if (jsTagRe.test(html)) {
-            const safeCode = chunk.code.replace(/<\/script>/gi, '<\\/script>')
-            html = html.replace(jsTagRe, () => `<script>\n${safeCode}\n</script>`)
+            html = html.replace(jsTagRe, () => '')
+            entryScripts.push(chunk.code.replace(/<\/script>/gi, '<\\/script>'))
             delete bundle[fileName]
           }
         }
       }
 
-      // 兜底把任何 <script type="module" 放到 body 末尾确保 #root 已挂载
-      const inlineScriptMatch = html.match(/<script>[\s\S]*?<\/script>/i)
-      if (inlineScriptMatch) {
-        html = html.replace(inlineScriptMatch[0], '')
-        html = html.replace('</body>', `${inlineScriptMatch[0]}\n  </body>`)
+      if (entryScripts.length > 0) {
+        const scriptBlock = entryScripts.map((c) => `<script>\n${c}\n</script>`).join('\n')
+        const bodyCloseIdx = html.lastIndexOf('</body>')
+        if (bodyCloseIdx !== -1) {
+          html = html.slice(0, bodyCloseIdx) + scriptBlock + '\n  ' + html.slice(bodyCloseIdx)
+        } else {
+          html += scriptBlock
+        }
       }
 
       htmlAsset.source = html

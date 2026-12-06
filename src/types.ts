@@ -1,6 +1,6 @@
 export type CurrencyCode = 'CNY' | 'USD' | 'EUR' | 'JPY' | 'GBP' | 'HKD' | 'TRY';
 
-export type BillingCycle = 'monthly' | 'yearly' | 'quarterly' | 'weekly';
+export type BillingCycle = 'monthly' | 'yearly' | 'quarterly' | 'weekly' | 'one-time';
 
 export type SubscriptionCategory =
   | 'llm'        // AI 大模型
@@ -35,8 +35,9 @@ export interface Subscription {
   price: number;          // 原币种金额
   currency: CurrencyCode;
   cycle: BillingCycle;
-  billingDay: number;     // 1-31，每月扣款日（年付则配合 billingMonth）
-  billingMonth?: number;  // 1-12，仅年付/季付使用
+  billingDay: number;     // 1-31，每月扣款日（年付/一次性则配合 billingMonth）
+  billingMonth?: number;  // 1-12，仅年付/季付/一次性使用
+  billingYear?: number;   // 仅一次性消费使用，如 2026
   walletId: string;
   autoRenew: boolean;
   status: 'active' | 'paused' | 'cancelled';

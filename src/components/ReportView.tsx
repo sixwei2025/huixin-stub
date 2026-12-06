@@ -21,17 +21,32 @@ export const ReportView: React.FC<ReportViewProps> = ({
     [subscriptions]
   );
 
+  const recurringSubs = useMemo(
+    () => activeSubs.filter((s) => s.cycle !== 'one-time'),
+    [activeSubs]
+  );
+
+  const oneTimeSubs = useMemo(
+    () => activeSubs.filter((s) => s.cycle === 'one-time'),
+    [activeSubs]
+  );
+
+  const oneTimeTotalCNY = useMemo(
+    () => oneTimeSubs.reduce((sum, s) => sum + toCNY(s.price, s.currency, rates), 0),
+    [oneTimeSubs, rates]
+  );
+
   const monthlyTotal = useMemo(
-    () => activeSubs.reduce((sum, s) => sum + getMonthlyEquivalentCNY(s, rates), 0),
-    [activeSubs, rates]
+    () => recurringSubs.reduce((sum, s) => sum + getMonthlyEquivalentCNY(s, rates), 0),
+    [recurringSubs, rates]
   );
   const yearlyTotal = monthlyTotal * 12;
   const aiOnlyTotal = useMemo(
     () =>
-      activeSubs
+      recurringSubs
         .filter((s) => ['llm', 'coding', 'agent', 'media'].includes(s.category))
         .reduce((sum, s) => sum + getMonthlyEquivalentCNY(s, rates), 0),
-    [activeSubs, rates]
+    [recurringSubs, rates]
   );
 
   const categoryBreakdown = useMemo(() => {
@@ -103,10 +118,22 @@ export const ReportView: React.FC<ReportViewProps> = ({
             </div>
           </div>
           <div>
-            <div className="text-[11px] text-white/55">生效中票根</div>
-            <div className="font-num mt-0.5 text-[15px] font-bold">{activeSubs.length} 张</div>
+            <div className="text-[11px] text-white/55">连续订阅票根</div>
+            <div className="font-num mt-0.5 text-[15px] font-bold">{recurringSubs.length} 张</div>
           </div>
         </div>
+
+        {oneTimeTotalCNY > 0 && (
+          <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11.5px] text-white/75">
+            <span>
+              另含一次性投入（不计入月续费）：
+              <strong className="font-num text-white ml-1">¥{oneTimeTotalCNY.toFixed(2)}</strong>
+            </span>
+            <span className="font-num text-[#A7F3D0]">
+              按 1 年平摊 ¥{(oneTimeTotalCNY / 12).toFixed(2)}/月
+            </span>
+          </div>
+        )}
       </div>
 
       {/* 分类构成条形图 */}
