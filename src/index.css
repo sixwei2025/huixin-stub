@@ -46,9 +46,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* 票根左右真实透明镂空半圆缺口（竖版票根） */
+/* 票根左右真实透明镂空半圆缺口（竖版票根，严禁覆写 position） */
 .ticket-notch-v {
-  position: relative;
   -webkit-mask-image:
     radial-gradient(circle 9px at 0% 63%, transparent 98%, #000 100%),
     radial-gradient(circle 9px at 100% 63%, transparent 98%, #000 100%);
