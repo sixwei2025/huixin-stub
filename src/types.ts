@@ -7,7 +7,9 @@ export type SubscriptionCategory =
   | 'coding'     // AI 编程
   | 'agent'      // AI 智能体 & 工作流
   | 'media'      // AI 生图/视频/音频
-  | 'infra'      // 云服务 / 开发者底座
+  | 'proxy'      // 梯子 / 代理节点
+  | 'vps'        // VPS / 云服务器
+  | 'infra'      // 域名 / CDN / 云盘
   | 'life';      // 流媒体 / 通讯 / 其他
 
 export interface Wallet {

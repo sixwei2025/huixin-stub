@@ -40,6 +40,8 @@ export const ReportView: React.FC<ReportViewProps> = ({
       coding: { count: 0, amount: 0 },
       agent: { count: 0, amount: 0 },
       media: { count: 0, amount: 0 },
+      proxy: { count: 0, amount: 0 },
+      vps: { count: 0, amount: 0 },
       infra: { count: 0, amount: 0 },
       life: { count: 0, amount: 0 },
     };

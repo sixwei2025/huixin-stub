@@ -295,6 +295,27 @@ export const BrandIcon: React.FC<BrandIconProps> = ({
           </svg>
         );
 
+      case 'proxy':
+        return (
+          <svg viewBox="0 0 48 48" className="w-full h-full">
+            <rect width="48" height="48" rx="11" fill="#0284C7" />
+            <path d="M12 25l24-11-6 22-6.5-6.5L18 35v-7.5L31 18l-13 8.5Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="1" strokeLinejoin="round" />
+          </svg>
+        );
+
+      case 'vps':
+        return (
+          <svg viewBox="0 0 48 48" className="w-full h-full">
+            <rect width="48" height="48" rx="11" fill={brandColor || '#0F766E'} />
+            <rect x="11" y="13" width="26" height="9" rx="2.5" fill="#FFFFFF" fillOpacity="0.95" />
+            <rect x="11" y="26" width="26" height="9" rx="2.5" fill="#FFFFFF" fillOpacity="0.82" />
+            <circle cx="16" cy="17.5" r="1.8" fill={brandColor || '#0F766E'} />
+            <circle cx="16" cy="30.5" r="1.8" fill={brandColor || '#0F766E'} />
+            <rect x="28" y="16.5" width="5" height="2" rx="1" fill={brandColor || '#0F766E'} />
+            <rect x="28" y="29.5" width="5" height="2" rx="1" fill={brandColor || '#0F766E'} />
+          </svg>
+        );
+
       default: {
         const letter = (iconKey || 'A').slice(0, 1).toUpperCase();
         return (

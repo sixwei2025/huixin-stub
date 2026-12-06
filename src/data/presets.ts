@@ -8,7 +8,9 @@ export const CATEGORY_META: Record<
   coding: { label: 'AI 编程', short: 'AI 编程', color: '#2E6BE6', bg: '#EDF3FE' },
   agent: { label: 'AI 智能体', short: '智能体', color: '#7C4DFF', bg: '#F2EEFE' },
   media: { label: 'AI 音视频', short: '音视频', color: '#E04F8A', bg: '#FDEEF4' },
-  infra: { label: '开发与云服务', short: '开发云', color: '#0D9488', bg: '#EAF8F6' },
+  proxy: { label: '梯子与节点', short: '梯子', color: '#0284C7', bg: '#E0F2FE' },
+  vps: { label: 'VPS 云服务器', short: 'VPS', color: '#0F766E', bg: '#CCFBF1' },
+  infra: { label: '域名与云盘', short: '域名云', color: '#0D9488', bg: '#EAF8F6' },
   life: { label: '流媒体与生活', short: '其他', color: '#64748B', bg: '#F1F5F9' },
 };
 
@@ -389,6 +391,56 @@ export const AI_SERVICE_PRESETS: ServicePreset[] = [
     keywords: ['runway', '视频'],
   },
 
+  // === 梯子与代理节点 ===
+  {
+    id: 'proxy-airport',
+    name: '机场 / 梯子订阅',
+    category: 'proxy',
+    iconKey: 'proxy',
+    brandColor: '#0284C7',
+    paperTint: '#EDF8FE',
+    defaultPrice: 35,
+    defaultCurrency: 'CNY',
+    defaultCycle: 'monthly',
+    keywords: ['梯子', '机场', 'clash', '星辰', '节点', '代理', 'vpn'],
+  },
+  // === VPS 与云服务器 ===
+  {
+    id: 'vps-tencent',
+    name: '腾讯云 CVM',
+    category: 'vps',
+    iconKey: 'vps',
+    brandColor: '#006EFF',
+    paperTint: '#EDF4FF',
+    defaultPrice: 99,
+    defaultCurrency: 'CNY',
+    defaultCycle: 'yearly',
+    keywords: ['腾讯云', 'cvm', '轻量', '服务器', 'vps'],
+  },
+  {
+    id: 'vps-aliyun',
+    name: '阿里云 ECS',
+    category: 'vps',
+    iconKey: 'vps',
+    brandColor: '#FF6A00',
+    paperTint: '#FFF4EB',
+    defaultPrice: 99,
+    defaultCurrency: 'CNY',
+    defaultCycle: 'yearly',
+    keywords: ['阿里云', 'ecs', '服务器', 'vps'],
+  },
+  {
+    id: 'vps-overseas',
+    name: '海外 VPS',
+    category: 'vps',
+    iconKey: 'vps',
+    brandColor: '#0F766E',
+    paperTint: '#ECFDF9',
+    defaultPrice: 5,
+    defaultCurrency: 'USD',
+    defaultCycle: 'monthly',
+    keywords: ['vps', '搬瓦工', 'racknerd', 'vultr', 'do', 'lisa'],
+  },
   // === 开发与云服务 ===
   {
     id: 'cloudflare-pro',
